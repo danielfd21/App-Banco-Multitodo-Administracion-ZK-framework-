@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<zk xmlns="http://www.zkoss.org/2005/zul">
+
+    <window id="winModal" mode="modal">
+        <include src="/Gerencia/Registro.zul">
+            <custom-attributes modal="true"/>
+        </include>
+    </window>
+    
+    
+</zk>

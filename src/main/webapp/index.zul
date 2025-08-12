@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<zk xmlns="http://www.zkoss.org/2005/zul" >
+   
+    
+     <!-- Estilos internos -->
+    <style>
+        .formulario {
+            background-color: #f2f2f2;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            width: auto;
+        }
+
+        .formulario label {
+            font-weight: bold;
+            margin-bottom: 5px;
+            
+        }
+
+        .formulario .campo {
+            margin-bottom: 15px;
+        }
+
+        .formulario .boton {
+            text-align: center;
+        }
+
+        body, html, zk {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+    </style>
+
+    <!-- Contenedor general con flexbox CSS -->
+    <div viewModel="@id('vm') @init('ViewModel.EmpleadosViewModel')" style="display: flex; justify-content: center; align-items: center; height: 100%;">
+        <div sclass="formulario">
+            <vlayout spacing="20px">
+                <label value="Inicio de sesión" style="font-size: 18px; text-align: center; display: block;" />
+
+                <hlayout class="campo">
+                    <label value="Usuario:" width="80px"/>
+                    <textbox id="txt_usuario" width="200px" value="@bind(vm.cedula)"/>
+                </hlayout>
+
+                <hlayout class="campo">
+                    <label value="Clave:" width="80px"/>
+                    <textbox id="txt_clave" type="password" width="200px" value="@bind(vm.clave)"/>
+                </hlayout>
+                
+                <label id="lb_mensaje" value="@bind(vm.mensaje)" visible="@load(not empty vm.mensaje)" ></label>
+                
+                <div class="boton" >
+                    <button id="btnIngresar"  label="Ingresar" onClick="@command('Ingresar')"/>
+                </div>
+            </vlayout>
+        </div>
+    </div>
+
+    <!-- Script para validación básica -->
+   
+    
+              
+
+</zk>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<zk xmlns="http://www.zkoss.org/2005/zul">
+
+    
+        
+        <menubar>
+            <menu label="Opciones">
+                <menupopup>
+            
+                <menuitem label="Registro" href="Registro.zul"></menuitem>
+                <menuitem label="Editar" href="Editar.zul"></menuitem>
+                </menupopup>
+            </menu>
+        </menubar>
+    
+   
+</zk>
