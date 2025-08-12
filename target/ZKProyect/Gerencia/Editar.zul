@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<zk xmlns="http://www.zkoss.org/2005/zul">
+
+    
+    <window viewModel="@id('vm') @init(ViewModel/EditarVM)">
+        
+        <label>Editar Empleados</label>
+        
+     
+
+        
+        <include src="/Componentes/Lista/ListaEmpleados.zul"/>
+    
+    </window>
+    
+    
+    
+    
+    
+</zk>

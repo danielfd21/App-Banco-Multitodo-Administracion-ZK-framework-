@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<zk xmlns="http://www.zkoss.org/2005/zul">
+
+    <window viewModel="@id('vm') @init('ViewModel.ListaEmpleadosVM')">
+        
+        <label>Cedula:</label> 
+        <textbox value="@bind(vm.cedula)"/> 
+        <label>o</label>  
+        <label>Apellidos:</label> 
+        <textbox value="@bind(vm.apellidos)"/> 
+        
+        <button label="Buscar" onClick="@command('onBuscar')"/>
+        <listbox model="@load(vm.lista_empleados)">
+            
+            <listhead>
+                <listheader label="Cedula"/> 
+                <listheader label="Nombres"/> 
+                <listheader label="Apellidos"/> 
+                <listheader label="Correo"/>
+                <listheader label="Fecha de nacimiento"/>
+                <listheader label="Departamento"/>
+                <listheader label="Jefe de Departamento"/>
+                <listheader label="Acciones"/>    
+                <listheader label="Acciones"/>             
+            </listhead>
+            <template name="model">
+
+                <listitem>
+                    <listcell label="@load(each.cedula)" />
+                    <listcell label="@load(each.nombre)" />
+                    <listcell label="@load(each.apellidos)" />
+                    <listcell label="@load(each.correo)" />
+                    <listcell label="@load(each.fecha_de_nacimeinto)" />
+                    <listcell label="@load(each.departamento.nombre_departamento)" />
+                    <listcell label="@load(each.departamento.jefe_departamento.nombre)" />
+                    <listcell>
+                        <button label="Actualizar" onClick="@command('onRedireccionar', objeto=each)"/> 
+                    </listcell>
+                     <listcell>
+                        <button label="Eliminar" onClick = "@command('onEliminar', objeto=each)" /> 
+                    </listcell>
+                    
+                </listitem>
+            </template>
+
+                
+            
+            
+        </listbox>
+        
+        
+        
+    </window>
+    
+</zk>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<zk xmlns="http://www.zkoss.org/2005/zul">
+
+    <window id="winModal" mode="modal" viewModel="@id('vm') @init('ViewModel.ModalRegistrarClaveVM')" >
+        
+        <vlayout spacing="20px">
+            <label>Cambiar Clave</label>
+            <label>Cedula:</label>
+            <textbox id="txt_cedula" value="@bind(vm.cedula)"/>
+            <label>Clave</label>
+            <textbox id="txt_clave" multiline="true" rows="5" cols="40" value="@bind(vm.clave)"  disabled="true" />
+            <label value="@load(vm.mensaje)" />
+            <button label="Cambiar Clave" onClick='@command("onVerificarClave")' /><button label="Cancelar" onClick='@command("onCerrarModal", win=winModal)' />
+
+        </vlayout>
+        
+    </window>
+    
+</zk>

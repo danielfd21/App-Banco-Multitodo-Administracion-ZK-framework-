@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<zk xmlns="http://www.zkoss.org/2005/zul">
+    <window id="winRegistro" viewModel="@id('vm') @init('ViewModel.EmpleadoRegitroViewModel')">
+        
+        <style>
+            
+            .contenedor_formulario{
+            
+                display: flex;
+                flex-direction: row;
+                width: 100 wh;
+                
+            }
+            
+        </style>
+        
+        
+        <div sclass="contenedor_formulario">
+            <vlayout spacing="20px">     
+                <label>Registro de Empleado</label>
+                <label>Cedula:</label> <textbox id="txt_ced" value="@bind(vm.cedula)" disabled="@load(vm.modal)"/>
+                <label>Nombres:</label> <textbox id="txt_nom" value="@bind(vm.nombre)"/>
+                <label>Apellidos:</label> <textbox id="txt_ape" value="@bind(vm.apellidos)"/>
+                <label>Correo:</label> <textbox id="txt_cor" value="@bind(vm.correo)"/>
+                <label>Fecha de nacimiento:</label> <datebox id="txt_fec" format="yyyy-MM-dd" value="@bind(vm.fecha_de_nacimeinto)"/>
+                <label visible="@bind(!vm.modal)">Clave:</label> <textbox  visible="@bind(!vm.modal)" id="txt_cla" value="@bind(vm.clave)"/>
+                <label>Departamento:</label><combobox model="@load(vm.lista_departamento_key)" selectedItem="@bind(vm.departamento_key)"> <template name="model"> <comboitem label="@load(each.nombre_departamento)" value="@load(each)" ></comboitem> </template> </combobox>
+                <label value="@bind(vm.mensaje)"></label>
+                <hbox> <button  label="@load(!vm.modal ? 'Registrar' : 'Actualizar')" onClick="@command('Registrar')"></button><button label="Cancelar" onClick="@command('onCerrarModal', win=winRegistro)" visible="@bind(vm.modal)"/></hbox>
+               
+            </vlayout>
+            <vlayout spacing="20px" visible="@bind(!vm.modal)">
+                
+                <label>Cambiar Clave</label>
+                <button label="Cambiar Clave" onClick="@command('onRedireccionar')"/>
+            
+            </vlayout>
+        </div>
+             
+    </window> 
+</zk>
